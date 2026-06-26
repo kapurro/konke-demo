@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KON KE? — Panel del Dueño</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:#0a0a0a;min-height:100vh}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:#111;padding:0.75rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1a1a1a;position:sticky;top:0;z-index:10}
+.tb-logo{font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:2px}
+.tb-sub{font-size:9px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.tb-live{display:flex;align-items:center;gap:6px;font-size:11px;color:#4ade80}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pu 1.5s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:0.3}}
+.tabs{display:flex;background:#111;border-bottom:1px solid #1a1a1a;overflow-x:auto;position:sticky;top:57px;z-index:9}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 14px;font-size:11px;color:#555;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.15s;user-select:none}
+.tab.active{color:#fff;border-bottom-color:#fff}
+.section{padding:0.75rem 1rem;flex:1}
+.sec-title{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.6rem;margin-top:0.25rem}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0.75rem}
+.stat{background:#111;border-radius:10px;padding:0.75rem;border:1px solid #1a1a1a}
+.stat-label{font-size:10px;color:#555;margin-bottom:4px}
+.stat-val{font-size:1.4rem;font-weight:700;color:#fff;line-height:1}
+.stat-val.g{color:#4ade80}.stat-val.y{color:#facc15}.stat-val.b{color:#60a5fa}
+.stat-delta{font-size:10px;margin-top:4px}.stat-delta.up{color:#4ade80}.stat-delta.same{color:#555}
+.card{background:#111;border-radius:10px;border:1px solid #1a1a1a;margin-bottom:0.65rem;overflow:hidden}
+.card-header{padding:0.6rem 0.75rem;border-bottom:1px solid #1a1a1a;display:flex;justify-content:space-between;align-items:center}
+.card-title{font-size:11px;color:#aaa;font-weight:500}
+.card-badge{font-size:10px;padding:2px 8px;border-radius:20px}
+.card-badge.g{background:#052e16;color:#4ade80}.card-badge.y{background:#2d1f00;color:#facc15}.card-badge.b{background:#0c1a3d;color:#60a5fa}
+.card-body{padding:0.65rem 0.75rem}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #171717}
+.item-row:last-child{border-bottom:none}
+.ir-left{font-size:12px;color:#aaa}.ir-right{font-size:12px;font-weight:500;color:#fff}
+.ir-right.g{color:#4ade80}.ir-right.y{color:#facc15}.ir-right.r{color:#f87171}.ir-right.b{color:#60a5fa}
+.bar-row{margin-bottom:8px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;color:#555;margin-bottom:3px}
+.bar-label span:last-child{color:#aaa}
+.bar-track{height:6px;background:#1a1a1a;border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width 1.2s ease}
+.bar-fill.g{background:#4ade80}.bar-fill.y{background:#facc15}.bar-fill.b{background:#60a5fa}.bar-fill.o{background:#fb923c}
+.order-card{background:#171717;border-radius:8px;padding:0.65rem 0.75rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.order-icon{font-size:1.2rem;width:32px;text-align:center;flex-shrink:0}
+.order-info{flex:1}
+.order-name{font-size:12px;color:#fff;font-weight:500}
+.order-meta{font-size:10px;color:#555;margin-top:2px}
+.order-status{font-size:10px;padding:3px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.order-status.prep{background:#2d1f00;color:#facc15}
+.order-status.camino{background:#0c1a3d;color:#60a5fa}
+.order-status.listo{background:#052e16;color:#4ade80}
+.order-status.mesa{background:#1a0a2e;color:#c084fc}
+.rider-card{background:#171717;border-radius:8px;padding:0.65rem 0.75rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.rider-avatar{width:32px;height:32px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.rider-info{flex:1}
+.rider-name{font-size:12px;color:#fff;font-weight:500}
+.rider-meta{font-size:10px;color:#555;margin-top:2px}
+.rider-count{font-size:1.1rem;font-weight:700;color:#4ade80}
+.notif{background:#0d1f12;border:1px solid #1a4020;border-radius:8px;padding:0.6rem 0.75rem;margin-bottom:6px;display:flex;align-items:flex-start;gap:8px}
+.notif-dot{width:7px;height:7px;border-radius:50%;margin-top:3px;flex-shrink:0}
+.notif-dot.g{background:#4ade80}.notif-dot.y{background:#facc15}.notif-dot.b{background:#60a5fa}
+.notif-text{font-size:11px;color:#aaa;flex:1;line-height:1.4}
+.notif-time{font-size:10px;color:#333;flex-shrink:0}
+.total-bar{background:#111;border-top:1px solid #1a1a1a;padding:0.75rem 1rem;display:flex;justify-content:space-between;align-items:center;position:sticky;bottom:0}
+.total-label{font-size:11px;color:#555}
+.total-val{font-size:1.3rem;font-weight:700;color:#4ade80}
+.inv-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #171717}
+.inv-row:last-child{border-bottom:none}
+.inv-name{font-size:12px;color:#aaa;flex:1;min-width:100px}
+.inv-bar{flex:2}
+.inv-val{font-size:11px;color:#fff;min-width:40px;text-align:right}
+.inv-alert{font-size:10px;color:#f87171;font-weight:500;min-width:40px;text-align:right}
+.screen{display:none}.screen.active{display:block}
+.demo-badge{background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;margin:0.75rem 1rem 0;display:flex;align-items:center;gap:8px}
+.demo-badge-text{font-size:10px;color:#555;line-height:1.4}
+.demo-badge-icon{font-size:16px;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="topbar">
+  <div>
+    <div class="tb-logo">KON KE?</div>
+    <div class="tb-sub">Panel del dueño · Demo</div>
+  </div>
+  <div class="tb-live">
+    <div class="live-dot"></div>
+    <span>En vivo · 7:42 PM</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="setTab('hoy',this)">Ventas hoy</div>
+  <div class="tab" onclick="setTab('pedidos',this)">Pedidos</div>
+  <div class="tab" onclick="setTab('riders',this)">Riders</div>
+  <div class="tab" onclick="setTab('inventario',this)">Inventario</div>
+  <div class="tab" onclick="setTab('salon',this)">Salón</div>
+</div>
+
+<div class="demo-badge">
+  <div class="demo-badge-icon">👆</div>
+  <div class="demo-badge-text">Demo interactivo — toca las pestañas para explorar el sistema completo de KON KE?</div>
+</div>
+
+<!-- TAB VENTAS -->
+<div id="tab-hoy" class="screen active">
+  <div class="section">
+    <div class="sec-title">Resumen del día</div>
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-label">Ventas totales hoy</div><div class="stat-val g">$847.000</div><div class="stat-delta up">▲ 23% vs ayer</div></div>
+      <div class="stat"><div class="stat-label">Pedidos completados</div><div class="stat-val">34</div><div class="stat-delta up">▲ 8 vs ayer</div></div>
+      <div class="stat"><div class="stat-label">En proceso ahora</div><div class="stat-val y">5</div><div class="stat-delta same">3 dom · 2 local</div></div>
+      <div class="stat"><div class="stat-label">Proyección del día</div><div class="stat-val b">$1.1M</div><div class="stat-delta up">Ritmo actual</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Ventas por canal</span><span class="card-badge g">Hoy</span></div>
+      <div class="card-body">
+        <div class="bar-row"><div class="bar-label"><span>Local físico</span><span>$412.000 · 18 pedidos</span></div><div class="bar-track"><div class="bar-fill g" style="width:72%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Domicilios</span><span>$323.000 · 14 pedidos</span></div><div class="bar-track"><div class="bar-fill y" style="width:55%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Salón de eventos</span><span>$112.000 · anticipo</span></div><div class="bar-track"><div class="bar-fill b" style="width:20%"></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Productos más vendidos hoy</span></div>
+      <div class="card-body">
+        <div class="bar-row"><div class="bar-label"><span>Burger KK</span><span>34 uds</span></div><div class="bar-track"><div class="bar-fill g" style="width:90%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Arepa Mixta</span><span>28 uds</span></div><div class="bar-track"><div class="bar-fill y" style="width:74%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Alitas BBQ</span><span>21 uds</span></div><div class="bar-track"><div class="bar-fill b" style="width:55%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Perro Caliente</span><span>17 uds</span></div><div class="bar-track"><div class="bar-fill o" style="width:42%"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="total-bar"><span class="total-label">Total acumulado · hoy</span><span class="total-val">$847.000</span></div>
+</div>
+
+<!-- TAB PEDIDOS -->
+<div id="tab-pedidos" class="screen">
+  <div class="section">
+    <div class="sec-title">Pedidos activos ahora</div>
+    <div class="order-card"><div class="order-icon">🛵</div><div class="order-info"><div class="order-name">Andreina López · Manuela Beltrán</div><div class="order-meta">2x Burger KK + 1x Alitas · $54.000 + $3.500 dom</div></div><div class="order-status camino">En camino</div></div>
+    <div class="order-card"><div class="order-icon">🛵</div><div class="order-info"><div class="order-name">Carlos Petro · Villa Adela</div><div class="order-meta">3x Arepa Mixta · $36.000 + $3.500 dom</div></div><div class="order-status prep">Preparando</div></div>
+    <div class="order-card"><div class="order-icon">🍽️</div><div class="order-info"><div class="order-name">Mesa 4 · Local</div><div class="order-meta">1x Burger KK + 2x Perro + bebidas · $52.000</div></div><div class="order-status mesa">En mesa</div></div>
+    <div class="order-card"><div class="order-icon">🛵</div><div class="order-info"><div class="order-name">Valentina Ríos · Las Nubes</div><div class="order-meta">1x Arepa Mixta + 6x Alitas · $30.000 + $4.000 dom</div></div><div class="order-status camino">En camino</div></div>
+    <div class="order-card"><div class="order-icon">🍽️</div><div class="order-info"><div class="order-name">Mesa 7 · Local</div><div class="order-meta">Cuenta solicitada · $78.000</div></div><div class="order-status listo">Listo</div></div>
+    <div class="sec-title" style="margin-top:0.75rem">Últimas entregas completadas</div>
+    <div class="card"><div class="card-body">
+      <div class="item-row"><span class="ir-left">Domicilio · Soledad 2000</span><span class="ir-right g">Entregado · 6:58 PM</span></div>
+      <div class="item-row"><span class="ir-left">Mesa 2 · Local</span><span class="ir-right g">Pagado · $44.000</span></div>
+      <div class="item-row"><span class="ir-left">Domicilio · Los Robles</span><span class="ir-right g">Entregado · 6:41 PM</span></div>
+      <div class="item-row"><span class="ir-left">Mesa 5 · Local</span><span class="ir-right g">Pagado · $31.000</span></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- TAB RIDERS -->
+<div id="tab-riders" class="screen">
+  <div class="section">
+    <div class="sec-title">Estado de riders · ahora</div>
+    <div class="rider-card"><div class="rider-avatar">C</div><div class="rider-info"><div class="rider-name">Carlos Martínez</div><div class="rider-meta">Activo · 1 entrega en camino · Manuela Beltrán</div></div><div class="rider-count">9</div></div>
+    <div class="rider-card"><div class="rider-avatar">J</div><div class="rider-info"><div class="rider-name">Jhon Ospino</div><div class="rider-meta">Activo · 1 entrega en camino · Las Nubes</div></div><div class="rider-count">7</div></div>
+    <div class="rider-card"><div class="rider-avatar">D</div><div class="rider-info"><div class="rider-name">Diego Palomino</div><div class="rider-meta">Disponible · esperando pedido</div></div><div class="rider-count">5</div></div>
+    <div class="card" style="margin-top:0.75rem">
+      <div class="card-header"><span class="card-title">Entregas por rider · hoy</span><span class="card-badge g">21 total</span></div>
+      <div class="card-body">
+        <div class="bar-row"><div class="bar-label"><span>Carlos</span><span>9 entregas · $31.500</span></div><div class="bar-track"><div class="bar-fill g" style="width:90%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Jhon</span><span>7 entregas · $24.500</span></div><div class="bar-track"><div class="bar-fill y" style="width:70%"></div></div></div>
+        <div class="bar-row"><div class="bar-label"><span>Diego</span><span>5 entregas · $17.500</span></div><div class="bar-track"><div class="bar-fill b" style="width:50%"></div></div></div>
+      </div>
+    </div>
+    <div class="sec-title">Notificaciones recientes</div>
+    <div class="notif"><div class="notif-dot g"></div><div class="notif-text">Carlos confirmó entrega · Andreina López · Manuela Beltrán</div><div class="notif-time">hace 4 min</div></div>
+    <div class="notif"><div class="notif-dot y"></div><div class="notif-text">Nuevo pedido asignado a Jhon · Villa Adela</div><div class="notif-time">hace 8 min</div></div>
+    <div class="notif"><div class="notif-dot g"></div><div class="notif-text">Diego confirmó entrega · Soledad 2000</div><div class="notif-time">hace 15 min</div></div>
+  </div>
+</div>
+
+<!-- TAB INVENTARIO -->
+<div id="tab-inventario" class="screen">
+  <div class="section">
+    <div class="sec-title">Estado del inventario · hoy</div>
+    <div class="card"><div class="card-body">
+      <div class="inv-row"><div class="inv-name">Carne para burgers</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill g" style="width:65%"></div></div></div><div class="inv-val">65%</div></div>
+      <div class="inv-row"><div class="inv-name">Masa de arepa</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill y" style="width:40%"></div></div></div><div class="inv-val" style="color:#facc15">40%</div></div>
+      <div class="inv-row"><div class="inv-name">Alitas de pollo</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill y" style="width:35%"></div></div></div><div class="inv-val" style="color:#facc15">35%</div></div>
+      <div class="inv-row"><div class="inv-name">Pan para perro</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill g" style="width:80%"></div></div></div><div class="inv-val">80%</div></div>
+      <div class="inv-row"><div class="inv-name">Queso costeño</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill" style="width:18%;background:#f87171"></div></div></div><div class="inv-alert">¡Bajo!</div></div>
+      <div class="inv-row"><div class="inv-name">Salsas</div><div class="inv-bar"><div class="bar-track"><div class="bar-fill g" style="width:55%"></div></div></div><div class="inv-val">55%</div></div>
+    </div></div>
+    <div class="card" style="border-color:#3a0a0a">
+      <div class="card-header" style="background:#1a0505"><span class="card-title" style="color:#f87171">Alertas de reabastecimiento</span></div>
+      <div class="card-body">
+        <div class="item-row"><span class="ir-left">Queso costeño</span><span class="ir-right r">Comprar hoy</span></div>
+        <div class="item-row"><span class="ir-left">Masa de arepa</span><span class="ir-right y">Comprar mañana</span></div>
+        <div class="item-row"><span class="ir-left">Alitas de pollo</span><span class="ir-right y">Comprar mañana</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Última compra registrada</span><span class="card-badge b">Miércoles</span></div>
+      <div class="card-body">
+        <div class="item-row"><span class="ir-left">Carnes del Caribe</span><span class="ir-right">$280.000</span></div>
+        <div class="item-row"><span class="ir-left">Distribuidora La Costeña</span><span class="ir-right">$145.000</span></div>
+        <div class="item-row"><span class="ir-left">Total compras semana</span><span class="ir-right b">$425.000</span></div>
+        <div class="item-row"><span class="ir-left">Margen estimado semana</span><span class="ir-right g">68%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB SALÓN -->
+<div id="tab-salon" class="screen">
+  <div class="section">
+    <div class="sec-title">Calendario de eventos</div>
+    <div class="card" style="border-color:#1a3a1a">
+      <div class="card-header" style="background:#0a1f0a"><span class="card-title" style="color:#4ade80">Próximo evento confirmado</span><span class="card-badge g">Con anticipo ✓</span></div>
+      <div class="card-body">
+        <div class="item-row"><span class="ir-left">Evento</span><span class="ir-right">Quinceaños Valentina</span></div>
+        <div class="item-row"><span class="ir-left">Fecha</span><span class="ir-right">Sábado 5 julio · 6:00 PM</span></div>
+        <div class="item-row"><span class="ir-left">Personas</span><span class="ir-right">80 personas</span></div>
+        <div class="item-row"><span class="ir-left">Anticipo recibido</span><span class="ir-right g">$300.000 ✓</span></div>
+        <div class="item-row"><span class="ir-left">Saldo pendiente</span><span class="ir-right y">$700.000 el día del evento</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Solicitud pendiente</span><span class="card-badge y">Sin anticipo</span></div>
+      <div class="card-body">
+        <div class="item-row"><span class="ir-left">Evento</span><span class="ir-right">Cumpleaños empresarial</span></div>
+        <div class="item-row"><span class="ir-left">Fecha solicitada</span><span class="ir-right">Sábado 12 julio</span></div>
+        <div class="item-row"><span class="ir-left">Personas</span><span class="ir-right">50 personas</span></div>
+        <div class="item-row"><span class="ir-left">Estado</span><span class="ir-right y">Esperando anticipo</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Ingresos salón · este mes</span></div>
+      <div class="card-body">
+        <div class="item-row"><span class="ir-left">Eventos realizados</span><span class="ir-right">2 eventos</span></div>
+        <div class="item-row"><span class="ir-left">Anticipos cobrados</span><span class="ir-right g">$600.000</span></div>
+        <div class="item-row"><span class="ir-left">Saldo por cobrar</span><span class="ir-right y">$1.400.000</span></div>
+        <div class="item-row"><span class="ir-left">Total proyectado mes</span><span class="ir-right g">$2.000.000</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function setTab(name,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  el.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
